@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  overflow: hidden;
+  color: rgba(0,0,0,0.88);
+}
+
+/* full-screen stage */
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+/* header hierarchy */
+.mast {
+  position: fixed;
+  left: 50%;
+  top: 36px;
+  transform: translateX(-50%);
+  width: min(720px, 88vw);
+  z-index: 80;
+  pointer-events: none;
+  text-align: left;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.80);
+  line-height: 1.2;
+}
+
+.sub {
+  margin: 10px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: rgba(0,0,0,0.48);
+  line-height: 1.4;
+}
+
+/* content area */
+.paper {
+  position: absolute;
+  inset: 0;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+}
+
+/* echo stack */
+.echo {
+  position: absolute;
+  inset: 0;
+}
+
+/* each echo layer */
+.layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 76vw);
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: 0.1px;
+  color: rgba(0,0,0,0.10);
+}
+
+/* final readable text */
+.layer.final {
+  color: rgba(0,0,0,0.88);
+  user-select: text;
+  pointer-events: auto;
+}
+
+/* bottom-left UI */
+.hint {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  font-size: 12px;
+  color: rgba(0,0,0,0.45);
+  letter-spacing: 0.6px;
+  line-height: 1.45;
+  z-index: 90;
+}
+
+.hint .key {
+  border: 1px solid rgba(0,0,0,0.20);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin: 0 4px;
+  display: inline-block;
+}
+
+.hint a {
+  color: inherit;
+}
+
+/* hidden link words inside text */
+.secret { display: inline-block; padding: 0 2px; }
+
+.secret a {
+  color: rgba(0,0,0,0.02);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,0,0,0.02);
+  padding-bottom: 1px;
+  pointer-events: none;
+}
+
+/* reveal mode */
+body.reveal .secret a {
+  color: rgba(0,0,0,0.72);
+  border-bottom: 1px solid rgba(0,0,0,0.22);
+  pointer-events: auto;
+}
+
+body.reveal .secret a:hover {
+  border-bottom: 2px solid rgba(0,0,0,0.34);
+}
